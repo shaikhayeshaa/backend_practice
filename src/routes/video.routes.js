@@ -2,6 +2,10 @@ import { Router } from 'express';
 import {
     publishAVideo,
     getAllVideos,
+    getVideoById,
+    updateVideo,
+    togglePublishStatus,
+    deleteVideo
 } from "../controllers/video.controller.js"
 import {verifyJwt} from "../middlewares/auth.middleware.js"
 import {upload} from "../middlewares/multer.middleware.js"
@@ -27,5 +31,14 @@ router
         publishAVideo
     );
 
+router
+    .route("/videoID=:videoId")
+    .get(getVideoById)
+    .patch(upload.single("thumbnail"), updateVideo)
+    .delete(deleteVideo);
+
+router
+    .route("/toggle/publish/videoID=:videoId")
+    .patch(togglePublishStatus)
 
 export default router

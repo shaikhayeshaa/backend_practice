@@ -81,7 +81,9 @@ const registerUser = asyncHandler(async (req, res) => {
     const user = await User.create({
         fullName,
         avatar: avatar.url,
+        avatarPublicId :avatar.public_id,
         coverImage: coverImage?.url || "",
+        coverPublicId : coverImage.public_id,
         email,
         password,
         username: username.toLowerCase()
@@ -329,7 +331,7 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
         const user = await User.findByIdAndUpdate(
             req.user._id,
             {
-                $set: { avatar: avatar.url }
+                $set: { avatar: avatar.url , avatarPublicId : avatar.public_id }
             },
             {
                 new: true
@@ -354,7 +356,7 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
         )
     }
 })
-
+ 
 const updateUserCover = asyncHandler(async (req, res) => {
     try {
 
@@ -376,7 +378,7 @@ const updateUserCover = asyncHandler(async (req, res) => {
         const user = await User.findByIdAndUpdate(
             req.user._id,
             {
-                $set: { coverImage: cover.url }
+                $set: { coverImage: cover.url , coverPublicId: cover.public_id }
             },
             {
                 new: true
@@ -560,3 +562,21 @@ export {
     getUserChannelProfile,
     getUserWatchHistory
 };
+
+/// mongo db method
+// // Create
+// User.create(data)
+
+// // Read
+// User.find()
+// User.findById(id)
+// User.findOne({ email })
+
+// // Update
+// User.findByIdAndUpdate(id, data)
+// User.findOneAndUpdate(filter, data)
+
+// // Delete
+// User.findByIdAndDelete(id)
+// User.findOneAndDelete(filter)
+// User.deleteOne(filter)

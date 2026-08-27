@@ -11,7 +11,6 @@ const verifyJwt = asyncHandler(
                 "Authorization"
             )?.replace("Bearer ", "");
             console.log('token', token);
-
             if (!token) throw new ApiError(401, "Unauthorized Request");
 
             console.log('secret', process.env.ACCESS_TOKEN_SECRET)

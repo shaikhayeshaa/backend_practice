@@ -7,9 +7,15 @@ const videoSchema = new Schema(
             type: String, //cloudinary url
             required: true
         },
+        videoPublicId:{
+            type: String,
+        },
         thumbnail: {
             type: String, //cloudinary url
             required: true
+        },
+        thumbnaiPublicId:{
+            type: String,
         },
         title: {
             type: String,
